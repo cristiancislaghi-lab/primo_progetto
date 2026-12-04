@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}
+    Contatti
+{% endblock title %}
+{% block content %}
+<h4>Contatti:</h4>
+    {% for contatto in contatti %}
+            {% comment %} metodo corretto per creare link {% endcomment %}
+            {{ contatto.nome }} {{ contatto.cognome }} {{ contatto.email }} {{ contatto.contenuto }}</a>
+        </p>
+        <hr>
+    {% endfor %}
+{% endblock content %}

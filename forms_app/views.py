@@ -1,6 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
 from .forms import FormContatto
 from django.http import HttpResponse
+from .models import Contatto
+from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def contatti(request):
@@ -30,11 +33,33 @@ def contatti(request):
     return render(request, "contatto.html", context)
 
 def listaContatti (request, pk=None):
-    if pk==None:
-        contatti = FormContatto.objects.all()
+    if pk is None:
+        contatti = Contatto.objects.all()
     else:
-        giornalisti = get_object_or_404(Giornalista, pk=pk)
+        contatti = [get_object_or_404(Contatto, id=pk)]
     context= {
-        'giornalisti': giornalisti,
+        'contatti': contatti,
     }
-    return render (request, 'lista_giornalisti.html', context)
+    return render (request, 'lista_contatti.html', context)
+
+@login_required(login_url="/accounts/login")
+def modifica_contatto(request,pk):
+    contatto=get_object_or_404(Contatto, id=pk)
+    if request.method == "GET":
+        form=FormContatto(instance=contatto)
+    if request.method == "POST":
+        form=FormContatto(request.POST, instance=contatto)
+        if form.is_valid():
+            form.save()
+            return redirect('forms_app:lista_contatti')
+    context={'form':form, 'contatto': contatto}
+    return render(request, 'modifica_contatto.html', context)
+
+@staff_member_required(login_url="/accounts/login")
+def elimina_contatto(request, pk):
+    contatto=get_object_or_404(Contatto, id=pk)
+    if request.method=="POST":
+        contatto.delete()
+        return redirect('form_app:lista_contatti')
+    context={'contatto': contatto}
+    return render(request, 'elimina_contatto.html', context)

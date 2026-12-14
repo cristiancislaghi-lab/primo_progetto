@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}
+    Modifica contatto
+{% endblock title %}
+{% block content %}
+<div class="container">
+    <h1>Modifica contatto</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <input type="submit" clas="btn btn-primary" value="SALVA MODIFICHE">
+    </form>
+</div>
+{% endblock content %}

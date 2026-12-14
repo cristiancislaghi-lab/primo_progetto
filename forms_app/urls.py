@@ -1,8 +1,12 @@
 from django.urls import path
-from .views import contatti
+from .views import contatti, listaContatti, modifica_contatto, elimina_contatto
 
 app_name ='forms_app'
 
 urlpatterns = [
-    path('contattaci/', contatti, name="contatti")
+    path('contattaci/', contatti, name="contatti"),
+    path('listaContatti/', listaContatti, name="listaContatti"),
+    path('listaContatti/<int:pk>', listaContatti, name="listaContatti"),
+    path('modifica_contatto/<int:pk>', modifica_contatto, name="modifica_contatto"),
+    path('elimina_contatto/<int:pk>', elimina_contatto, name="elimina_contatto")
 ]

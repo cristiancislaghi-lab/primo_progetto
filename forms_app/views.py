@@ -51,7 +51,7 @@ def modifica_contatto(request,pk):
         form=FormContatto(request.POST, instance=contatto)
         if form.is_valid():
             form.save()
-            return redirect('forms_app:lista_contatti')
+            return redirect('forms_app:listaContatti')
     context={'form':form, 'contatto': contatto}
     return render(request, 'modifica_contatto.html', context)
 
@@ -60,6 +60,6 @@ def elimina_contatto(request, pk):
     contatto=get_object_or_404(Contatto, id=pk)
     if request.method=="POST":
         contatto.delete()
-        return redirect('form_app:lista_contatti')
+        return redirect('form_app:listaContatti')
     context={'contatto': contatto}
     return render(request, 'elimina_contatto.html', context)

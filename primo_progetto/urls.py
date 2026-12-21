@@ -27,3 +27,6 @@ urlpatterns = [
     path('news/',include("news.urls",namespace="news")),
     path('forms_app/',include("forms_app.urls",namespace="forms_app")),
 ]
+urlpatterns += [
+    path('accounts/', include('django.contrib.auth.urls')),
+]
